@@ -351,7 +351,19 @@
 		    padding: 30px;
 		}
 		
-		.map-container {
+        /* MAPAS: ocupar toda la superficie disponible de cada tarjeta. */
+        #Detalles .details-card_B,
+        #Alojamiento .details-card-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* El mapa principal dispone de altura incluso cuando queda solo en una fila. */
+        #Detalles .details-card_B {
+            min-height: 400px;
+        }
+
+        .map-container {
             position: relative;
             width: 100%;
             height: 100%;
@@ -359,14 +371,38 @@
             overflow: hidden;
             border-radius: 10px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-	        }
-	        
-	        .map-container iframe {
-	            width: 100%;
-	            height: 100%;
-	            border: none;
-	        }
-	        
+        }
+
+        /* Extender cada contenedor hasta los cuatro bordes de la tarjeta. */
+        #Detalles .details-card_B > .map-container,
+        #Alojamiento .details-card-image > .map-container {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+        }
+
+        /* El iframe ya no conserva el tamano reducido del navegador. */
+        .map-container iframe {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            min-height: 100%;
+            max-width: none;
+            max-height: none;
+            margin: 0;
+            padding: 0;
+            border: none;
+        }
+
 	        .map-button {
             position: absolute;
             top: 10px;
